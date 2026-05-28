@@ -1,59 +1,133 @@
-<script>
-    function verificarRespuestas() {
-        const inputs = document.querySelectorAll('input[type="text"]');
-        let correctas = 0;
-        const total = inputs.length;
-
-        // Limpiar los mensajes o símbolos de feedback anteriores
-        document.querySelectorAll('.feedback-message').forEach(el => el.remove());
-
-        inputs.forEach(input => {
-            // Normalizar la respuesta del alumno (quitar espacios extras y pasar a minúsculas)
-            const userAnswer = input.value.trim().toLowerCase();
-            const correctAnswer = input.getAttribute('data-answer').toLowerCase();
-            const altAnswer = input.getAttribute('data-alt-answer') ? input.getAttribute('data-alt-answer').toLowerCase() : null;
-
-            if (userAnswer === correctAnswer || (altAnswer && userAnswer === altAnswer)) {
-                input.className = 'correct';
-                correctas++;
-                
-                // Añadir un check verde si es correcto
-                const check = document.createElement('span');
-                check.className = 'feedback-message correct-msg';
-                check.innerText = ' ✓';
-                input.parentNode.appendChild(check);
-            } else {
-                input.className = 'incorrect';
-                
-                // SOLO añadimos la cruz visual, SIN revelar la respuesta correcta
-                const errorCross = document.createElement('span');
-                errorCross.className = 'feedback-message incorrect-msg';
-                errorCross.innerText = ' ✗';
-                input.parentNode.appendChild(errorCross);
-            }
-        });
-
-        // Mostrar panel de puntuación final para que vean su progreso
-        const scoreBoard = document.getElementById('score-board');
-        scoreBoard.style.display = 'block';
-        
-        const porcentaje = (correctas / total) * 100;
-
-        if (porcentaje === 100) {
-            scoreBoard.style.backgroundColor = '#e8f8f5';
-            scoreBoard.style.color = 'var(--success-color)';
-            scoreBoard.innerHTML = `¡Excelente! 🎉 Has acertado todas las respuestas (${correctas}/${total}).`;
-        } else if (porcentaje >= 70) {
-            scoreBoard.style.backgroundColor = '#fef9e7';
-            scoreBoard.style.color = '#f39c12';
-            scoreBoard.innerHTML = `¡Buen intento! 👍 Has acertado ${correctas} de ${total}. Revisa los campos en rojo e inténtalo de nuevo.`;
-        } else {
-            scoreBoard.style.backgroundColor = '#fdedec';
-            scoreBoard.style.color = 'var(--error-color)';
-            scoreBoard.innerHTML = `Sigue practicando. 💪 Has acertado ${correctas} de ${total}. Modifica las respuestas marcadas con (✗) y vuelve a comprobar.`;
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Interactivos: Países y Nacionalidades</title>
+    <style>
+        /* Paleta de colores de la marca */
+        :root {
+            --primary-color: #00adb5; /* Turquesa */
+            --secondary-color: #ff5722; /* Naranja */
+            --dark-color: #2c3e50;
+            --light-bg: #f4f9f9;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
         }
-        
-        // Hacer scroll suave hasta el resultado final
-        scoreBoard.scrollIntoView({ behavior: 'smooth' });
-    }
-</script>
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: var(--dark-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Encabezado */
+        header {
+            text-align: center;
+            border-bottom: 4px solid var(--secondary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            margin: 5px 0 0 0;
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+
+        /* Bloques de ejercicios */
+        .exercise-block {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .exercise-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .instruction {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        /* Estilos de inputs y textos */
+        .sentence-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sentence-item {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        input[type="text"] {
+            border: none;
+            border-bottom: 2px dashed var(--dark-color);
+            padding: 2px 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--primary-color);
+            font-weight: bold;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+            background: transparent;
+        }
+
+        input[type="text"]:focus {
+            border-bottom-color: var(--primary-color);
+            background-color: var(--light-bg);
+        }
+
+        /* Tablas */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 10px
