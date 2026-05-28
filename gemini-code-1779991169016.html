@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Interactivos: Países y Nacionalidades</title>
+    <style>
+        /* Paleta de colores de la marca */
+        :root {
+            --primary-color: #00adb5; /* Turquesa */
+            --secondary-color: #ff5722; /* Naranja */
+            --dark-color: #2c3e50;
+            --light-bg: #f4f9f9;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: var(--dark-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Encabezado */
+        header {
+            text-align: center;
+            border-bottom: 4px solid var(--secondary-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            margin: 5px 0 0 0;
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+
+        /* Bloques de ejercicios */
+        .exercise-block {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .exercise-title {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--dark-color);
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .instruction {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        /* Estilos de inputs y textos */
+        .sentence-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sentence-item {
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        input[type="text"] {
+            border: none;
+            border-bottom: 2px dashed var(--dark-color);
+            padding: 2px 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--primary-color);
+            font-weight: bold;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+            background: transparent;
+        }
+
+        input[type="text"]:focus {
+            border-bottom-color: var(--primary-color);
+            background-color: var(--light-bg);
+        }
+
+        /* Tablas */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        table input[type="text"] {
+            width: 90%;
+        }
+
+        /* Diálogo */
+        .dialogue-box {
+            background-color: var(--light-bg);
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .dialogue-line {
+            margin-bottom: 8px;
+        }
+
+        /* Feedback visual de corrección */
+        .correct {
+            border-bottom: 2px solid var(--success-color) !important;
+            background-color: #e8f8f5 !important;
+            color: var(--success-color) !important;
+        }
+
+        .incorrect {
+            border-bottom: 2px solid var(--error-color) !important;
+            background-color: #fdedec !important;
+            color: var(--error-color) !important;
+        }
+
+        .feedback-message {
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-left: 5px;
+            display: inline-block;
+        }
+        .feedback-message.correct-msg { color: var(--success-color); }
+        .feedback-message.incorrect-msg { color: var(--error-color); }
+
+        /* Botón de acción */
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-verify {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 87, 34, 0.3);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-verify:hover {
+            background-color: #e44d1c;
+            transform: translateY(-2px);
+        }
+
+        .btn-verify:active {
+            transform: translateY(0);
+        }
+
+        /* Puntuación final */
+        #score-board {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Ejercicios Interactivos</h1>
+        <p class="subtitle">Tema: Origen, Países y Nacionalidades (Nivel A1)</p>
+    </header>
+
+    <form id="quiz-form" onsubmit="event.preventDefault(); verificarRespuestas();">
+        
+        <div class="exercise-block">
+            <div class="exercise-title">Ejercicio 1: ¿País o Nacionalidad?</div>
+            <div class="instruction">Completa las frases con la opción correcta (recuerda usar minúsculas para las nacionalidades).</div>
+            <ul class="sentence-list">
+                <li class="sentence-item">
+                    1. Marco nació en Roma. Él es 
+                    <input type="text" data-answer="italiano" style="width: 110px;">.
+                </li>
+                <li class="sentence-item">
+                    2. Nosotros somos 
+                    <input type="text" data-answer="de" style="width: 50px;"> 
+                    China. Vivimos en Pekín.
+                </li>
+                <li class="sentence-item">
+                    3. Anna es de Kiev, ella es 
+                    <input type="text" data-answer="ucraniana" style="width: 120px;">.
+                </li>
+                <li class="sentence-item">
+                    4. Mi profesora es de Lisboa, por lo tanto es 
+                    <input type="text" data-answer="portuguesa" style="width: 120px;">.
+                </li>
+                <li class="sentence-item">
+                    5. John y Sarah viven en Washington, ellos son 
+                    <input type="text" data-answer="estadounidenses" data-alt-answer="americanos" style="width: 150px;">.
+                </li>
+                <li class="sentence-item">
+                    6. Carlos y yo somos de Madrid. Nosotros somos 
+                    <input type="text" data-answer="españoles" style="width: 110px;">.
+                </li>
+            </ul>
+        </div>
+
+        <div class="exercise-block">
+            <div class="exercise-title">Ejercicio 2: Flexión de Género</div>
+            <div class="instruction">Completa la tabla con la forma correcta de la nacionalidad.</div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>País</th>
+                            <th>Masculino</th>
+                            <th>Femenino</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Brasil</td>
+                            <td>Brasileño</td>
+                            <td><input type="text" data-answer="brasileña"></td>
+                        </tr>
+                        <tr>
+                            <td>Japón</td>
+                            <td><input type="text" data-answer="japonés"></td>
+                            <td>Japonesa</td>
+                        </tr>
+                        <tr>
+                            <td>Alemania</td>
+                            <td>Alemán</td>
+                            <td><input type="text" data-answer="alemana"></td>
+                        </tr>
+                        <tr>
+                            <td>Bélgica</td>
+                            <td>Belga</td>
+                            <td><input type="text" data-answer="belga"></td>
+                        </tr>
+                        <tr>
+                            <td>Marruecos</td>
+                            <td><input type="text" data-answer="marroquí"></td>
+                            <td>Marroquí</td>
+                        </tr>
+                        <tr>
+                            <td>Rusia</td>
+                            <td>Ruso</td>
+                            <td><input type="text" data-answer="rusa"></td>
+                        </tr>
+                        <tr>
+                            <td>Inglaterra</td>
+                            <td><input type="text" data-answer="inglés"></td>
+                            <td>Inglesa</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="exercise-block">
+            <div class="exercise-title">Ejercicio 3: El Diálogo</div>
+            <div class="instruction">Completa el diálogo interactivo.</div>
+            <div class="dialogue-box">
+                <div class="dialogue-line"><strong>Luis:</strong> Hola, ¿cómo te llamas?</div>
+                <div class="dialogue-line"><strong>Juan:</strong> Me llamo Juan. ¿Y tú?</div>
+                <div class="dialogue-line"><strong>Luis:</strong> Yo me llamo Luis. Encantado de conocerte. ¿De dónde <input type="text" data-answer="eres" style="width: 70px;">, Juan?</div>
+                <div class="dialogue-line"><strong>Juan:</strong> Yo soy <input type="text" data-answer="de" style="width: 50px;"> Italia, yo soy <input type="text" data-answer="italiano" style="width: 100px;">. ¿Y tú?</div>
+                <div class="dialogue-line"><strong>Luis:</strong> Yo soy de España, yo soy <input type="text" data-answer="español" style="width: 100px;">.</div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn-verify">Corregir ejercicios</button>
+        </div>
+    </form>
+
+    <div id="score-board"></div>
+</div>
+
+<script>
+    function verificarRespuestas() {
+        const inputs = document.querySelectorAll('input[type="text"]');
+        let correctas = 0;
+        const total = inputs.length;
+
+        // Limpiar mensajes de feedback anteriores
+        document.querySelectorAll('.feedback-message').forEach(el => el.remove());
+
+        inputs.forEach(input => {
+            // Normalizar la respuesta del alumno (quitar espacios extras y pasar a minúsculas)
+            const userAnswer = input.value.trim().toLowerCase();
+            const correctAnswer = input.getAttribute('data-answer').toLowerCase();
+            const altAnswer = input.getAttribute('data-alt-answer') ? input.getAttribute('data-alt-answer').toLowerCase() : null;
+
+            if (userAnswer === correctAnswer || (altAnswer && userAnswer === altAnswer)) {
+                input.className = 'correct';
+                correctas++;
+                
+                // Añadir un pequeño check visual
+                const check = document.createElement('span');
+                check.className = 'feedback-message correct-msg';
+                check.innerText = ' ✓';
+                input.parentNode.appendChild(check);
+            } else {
+                input.className = 'incorrect';
+                
+                // Mostrar la solución correcta al lado en pequeñito
+                const errorHint = document.createElement('span');
+                errorHint.className = 'feedback-message incorrect-msg';
+                errorHint.innerText = ` ✗ (${correctAnswer})`;
+                input.parentNode.appendChild(errorHint);
+            }
+        });
+
+        // Mostrar panel de puntuación final
+        const scoreBoard = document.getElementById('score-board');
+        scoreBoard.style.display = 'block';
+        
+        const porcentaje = (correctas / total) * 100;
+
+        if (porcentaje === 100) {
+            scoreBoard.style.backgroundColor = '#e8f8f5';
+            scoreBoard.style.color = 'var(--success-color)';
+            scoreBoard.innerHTML = `¡Excelente! 🎉 Has acertado todas las respuestas (${correctas}/${total}).`;
+        } else if (porcentaje >= 70) {
+            scoreBoard.style.backgroundColor = '#fef9e7';
+            scoreBoard.style.color = '#f39c12';
+            scoreBoard.innerHTML = `¡Buen trabajo! 👍 Has acertado ${correctas} de ${total}. Revisa los errores sugeridos.`;
+        } else {
+            scoreBoard.style.backgroundColor = '#fdedec';
+            scoreBoard.style.color = 'var(--error-color)';
+            scoreBoard.innerHTML = `Sigue practicando. 💪 Has acertado ${correctas} de ${total}. Vuelve a revisar tu PDF de teoría.`;
+        }
+        
+        // Hacer scroll suave hasta el resultado
+        scoreBoard.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
